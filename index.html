@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="InkWise — Pro Windows note-taking tools completely free: Scribble to Erase, Click-Activated Laser, Stylus Pressure Sensitivity, Multiple Paper Styles, and Hold-to-Draw Shapes."
+    />
+    <title>InkWise — Pro Note-Taking Tools, Free Forever on Windows</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Subtle Atmospheric Backdrop -->
+    <div class="page-bg-grid" aria-hidden="true"></div>
+    <div class="ambient-orb ambient-orb-1" aria-hidden="true"></div>
+    <div class="ambient-orb ambient-orb-2" aria-hidden="true"></div>
+
+    <!-- Floating Liquid Glass Header -->
+    <header class="site-header">
+      <div class="container header-shell">
+        <a href="#" class="brand">
+          <img src="./assets/icon.svg" alt="InkWise Logo" />
+          <span>InkWise</span>
+        </a>
+
+        <div class="header-actions">
+          <button
+            id="themeToggle"
+            class="icon-toggle"
+            aria-label="Toggle color theme"
+            title="Switch Light / Dark theme"
+          >
+            ☾
+          </button>
+          <a
+            class="btn btn-primary btn-sm js-store-link"
+            href="https://apps.microsoft.com/search?query=InkWise"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Download Free
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Centered Editorial Hero + Interactive 5-Feature Playground -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-copy">
+            <div class="eyebrow-pill">
+              <span class="dot-live"></span>
+              <span>Pro Ink Features Unlocked for $0 on Windows</span>
+            </div>
+
+            <h1>
+              Smart ink tools.<br />
+              Every <span class="gradient-text">Pro feature</span>, completely free.
+            </h1>
+
+            <p class="hero-subtitle">
+              Experience Scribble to Erase, Click-Activated Laser Pointer, Pressure Sensitivity,
+              Multiple Paper Styles, and Hold-to-Draw Shapes on Windows—without subscriptions or
+              paywalls.
+            </p>
+
+            <div class="hero-ctas">
+              <a
+                class="btn btn-store js-store-link"
+                href="https://apps.microsoft.com/search?query=InkWise"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M2 3.5h9v9H2v-9zm11 0h9v9h-9v-9zM2 14.5h9v9H2v-9zm11 0h9v9h-9v-9z" />
+                </svg>
+                <span>Get Free on Microsoft Store</span>
+              </a>
+              <a class="btn btn-secondary" href="#features">
+                <span>Explore the 5 Features →</span>
+              </a>
+            </div>
+
+            <div class="trust-row">
+              <span><strong>$0</strong> Forever</span>
+              <span>•</span>
+              <span><strong>Zero</strong> Subscriptions</span>
+              <span>•</span>
+              <span><strong>100%</strong> Offline Windows App</span>
+            </div>
+          </div>
+
+          <!-- Wide Notewise-Style Interactive 5-Feature Showcase -->
+          <div class="studio-frame" aria-label="Interactive InkWise features demo">
+            <div class="studio-topbar">
+              <div class="window-dots"><span></span><span></span><span></span></div>
+              <div class="studio-tabs" role="tablist">
+                <button class="studio-tab active" data-tab="scribble" role="tab" aria-selected="true">Scribble to Erase</button>
+                <button class="studio-tab" data-tab="laser" role="tab" aria-selected="false">Laser</button>
+                <button class="studio-tab" data-tab="pressure" role="tab" aria-selected="false">Pressure Sensitivity</button>
+                <button class="studio-tab" data-tab="papers" role="tab" aria-selected="false">Multiple Paper Styles</button>
+                <button class="studio-tab" data-tab="shapes" role="tab" aria-selected="false">Hold to Draw Shapes</button>
+              </div>
+              <div class="studio-status">
+                <span class="badge-free-inline">Free Forever</span>
+              </div>
+            </div>
+
+            <div id="studioStage" class="studio-stage"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Balanced 5-Card Bento Grid: Showcasing Only the 5 Features -->
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag">Pro Features • Included Free</div>
+            <h2>Five precision ink superpowers, zero paywalls</h2>
+            <p>
+              Features other apps lock behind monthly Pro subscriptions—built directly into InkWise
+              for every Windows user.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Card 1 (3 cols): Scribble to Erase -->
+            <article class="bento-card bento-half">
+              <div class="bento-content">
+                <span class="bento-badge">Free Pro Gesture</span>
+                <h3>Scribble to Erase</h3>
+                <p>
+                  Never break your flow hunting for the eraser button. Simply scribble quickly
+                  back-and-forth over any unwanted ink stroke or word, and InkWise detects the
+                  gesture and removes the crossed strokes cleanly.
+                </p>
+              </div>
+              <div class="bento-visual visual-scribble">
+                <svg viewBox="0 0 320 110" fill="none" class="demo-svg-tall">
+                  <text x="20" y="42" fill="#94a3b8" font-size="22" font-weight="700" font-family="Segoe UI, sans-serif">Mistake</text>
+                  <path d="M16 32 L40 20 L32 45 L62 18 L52 46 L86 20 L76 46 L104 26" stroke="#ef4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M126 35 L164 35" stroke="#4f46e5" stroke-width="2.5" stroke-dasharray="4 4"/>
+                  <polygon points="164,30 174,35 164,40" fill="#4f46e5"/>
+                  <rect x="192" y="14" width="112" height="52" rx="10" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="1.5"/>
+                  <text x="210" y="45" fill="#10b981" font-size="13" font-weight="700" font-family="Segoe UI, sans-serif">Erased cleanly ✓</text>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Card 2 (3 cols): Hold to Draw Shapes -->
+            <article class="bento-card bento-half">
+              <div class="bento-content">
+                <span class="bento-badge">Instant Geometry</span>
+                <h3>Hold to Draw Shapes</h3>
+                <p>
+                  Draw a rough line, rectangle, circle/ellipse, or triangle and pause briefly at the
+                  end of your stroke. InkWise automatically snaps it into crisp, editable vector
+                  geometry while you drag to resize.
+                </p>
+              </div>
+              <div class="bento-visual visual-shapes">
+                <svg viewBox="0 0 320 110" fill="none" class="demo-svg-tall">
+                  <path d="M22 68 C25 22, 76 18, 86 58 C88 86, 26 92, 22 68 Z" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 4"/>
+                  <path d="M108 55 L144 55" stroke="#4f46e5" stroke-width="2.5"/>
+                  <polygon points="144,50 154,55 144,60" fill="#4f46e5"/>
+                  <circle cx="205" cy="55" r="32" stroke="#4f46e5" stroke-width="3.5" fill="rgba(79,70,229,0.1)"/>
+                  <polygon points="274,24 304,84 244,84" stroke="#0ea5e9" stroke-width="3.5" stroke-linejoin="round" fill="rgba(14,165,233,0.1)"/>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Card 3 (2 cols): Laser -->
+            <article class="bento-card bento-third">
+              <div class="bento-content">
+                <span class="bento-badge">Presentation Mode</span>
+                <h3>Laser Pointer</h3>
+                <p>
+                  Point out equations or PDF diagrams cleanly while presenting. The glowing laser
+                  trail appears <strong>only when clicked</strong> and fades out smoothly so your
+                  pages stay spotless.
+                </p>
+              </div>
+              <div class="bento-visual">
+                <svg viewBox="0 0 240 88" fill="none" class="demo-svg-tall">
+                  <path d="M26 62 C70 20, 128 74, 198 28" stroke="#ef4444" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55"/>
+                  <circle cx="198" cy="28" r="10" fill="rgba(239,68,68,0.22)"/>
+                  <circle cx="198" cy="28" r="4.5" fill="#ef4444"/>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Card 4 (2 cols): Pressure Sensitivity -->
+            <article class="bento-card bento-third">
+              <div class="bento-content">
+                <span class="bento-badge">Natural Taper</span>
+                <h3>Pressure Sensitivity</h3>
+                <p>
+                  Expressive stroke thickness that responds naturally to stylus pressure (with
+                  adjustable sensitivity strength), giving Fountain and Brush strokes authentic
+                  light-to-bold line variation.
+                </p>
+              </div>
+              <div class="bento-visual">
+                <svg viewBox="0 0 240 88" fill="none" class="demo-svg-tall">
+                  <path d="M20 62 C55 24, 95 24, 125 46" stroke="#4f46e5" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M125 46 C155 68, 190 64, 218 26" stroke="#4f46e5" stroke-width="7.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Card 5 (2 cols): Multiple Paper Styles -->
+            <article class="bento-card bento-third">
+              <div class="bento-content">
+                <span class="bento-badge">Custom Sheets</span>
+                <h3>Multiple Paper Styles</h3>
+                <p>
+                  Choose <strong>Blank</strong>, <strong>Lined</strong>, <strong>Grid</strong>,
+                  <strong>Dotted</strong>, or <strong>Cornell</strong> templates paired with
+                  <strong>White</strong>, <strong>Cream</strong>, or <strong>Dark</strong> paper on
+                  any page or whole notebook.
+                </p>
+              </div>
+              <div class="bento-visual visual-papers">
+                <div class="paper-swatch paper-lined"><span>Lined</span></div>
+                <div class="paper-swatch paper-grid"><span>Grid</span></div>
+                <div class="paper-swatch paper-dotted"><span>Dotted</span></div>
+                <div class="paper-swatch paper-dark"><span>Dark</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Free vs Paid Comparison Section -->
+      <section id="compare" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag">Transparent by Design</div>
+            <h2>Pro Ink Features — $0 Forever</h2>
+            <p>
+              Everything InkWise showcases above is ready from day one with no upgrade prompts.
+            </p>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-card compare-winner">
+              <div class="compare-head">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <img src="./assets/icon.svg" alt="" style="width:28px;height:28px;border-radius:7px;" />
+                  <div>
+                    <h3>InkWise for Windows</h3>
+                    <span>Microsoft Store Edition</span>
+                  </div>
+                </div>
+                <div class="price-tag">$0 <span>/ forever</span></div>
+              </div>
+              <ul class="compare-list good">
+                <li><strong>Free</strong> Scribble-to-Erase gesture</li>
+                <li><strong>Free</strong> Click-activated fading Laser Pointer</li>
+                <li><strong>Free</strong> Stylus Pressure Sensitivity &amp; strength slider</li>
+                <li><strong>Free</strong> Multiple Paper Styles (Blank, Lined, Grid, Dotted, Cornell) &amp; White/Cream/Dark paper</li>
+                <li><strong>Free</strong> Hold-to-Draw automatic shape snapping</li>
+                <li><strong>Zero</strong> subscriptions, ads, or sign-in walls</li>
+              </ul>
+              <a
+                class="btn btn-primary js-store-link"
+                style="width:100%;"
+                href="https://apps.microsoft.com/search?query=InkWise"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Download InkWise Free on Microsoft Store →
+              </a>
+            </div>
+
+            <div class="compare-card">
+              <div class="compare-head">
+                <div>
+                  <h3>Typical Paid Note Apps</h3>
+                  <span>Subscription Paywalls</span>
+                </div>
+                <div class="price-tag muted">$9–$15 <span>/ month</span></div>
+              </div>
+              <ul class="compare-list bad">
+                <li>Gesture erase locked behind Pro tiers</li>
+                <li>Laser pointer &amp; presentation tools gated to paid plans</li>
+                <li>Pressure curves &amp; brush tuning restricted to subscribers</li>
+                <li>Premium paper templates &amp; dark paper sold separately</li>
+                <li>Shape-assist &amp; notebook limits unless you upgrade</li>
+                <li>Recurring annual fees just to keep full tools</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Microsoft Store Banner -->
+      <section id="download" class="section">
+        <div class="container">
+          <div class="store-banner">
+            <div>
+              <div class="banner-kicker">Windows 10 &amp; Windows 11</div>
+              <h2>Get all 5 Pro tools free on Microsoft Store.</h2>
+              <p>
+                Clean Windows installation, smooth pen response, and zero subscriptions—download
+                InkWise straight from the Microsoft Store.
+              </p>
+            </div>
+            <div class="banner-cta-col">
+              <a
+                id="storeRedirectBtn"
+                class="btn btn-store-white js-store-link"
+                href="https://apps.microsoft.com/search?query=InkWise"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M2 3.5h9v9H2v-9zm11 0h9v9h-9v-9zM2 14.5h9v9H2v-9zm11 0h9v9h-9v-9z" />
+                </svg>
+                <span>Open in Microsoft Store →</span>
+              </a>
+              <span class="banner-meta">
+                $0 Free • Windows 10 &amp; 11 (x64)
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feedback Section -->
+      <section id="feedback" class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-tag">Community &amp; Roadmap</div>
+            <h2>Share Feedback &amp; Feature Requests</h2>
+            <p>
+              Tell us what you love or what tool refinement you want next in InkWise.
+            </p>
+          </div>
+
+          <div class="feedback-grid">
+            <form id="feedbackForm" class="card">
+              <div class="form-group">
+                <label>How would you rate InkWise?</label>
+                <div class="star-row" id="starRow">
+                  <button type="button" class="star-btn active" data-star="1">★</button>
+                  <button type="button" class="star-btn active" data-star="2">★</button>
+                  <button type="button" class="star-btn active" data-star="3">★</button>
+                  <button type="button" class="star-btn active" data-star="4">★</button>
+                  <button type="button" class="star-btn active" data-star="5">★</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="fbType">Category</label>
+                <select id="fbType" class="input">
+                  <option value="Feature Request">Feature Request</option>
+                  <option value="Bug Report">Bug Report</option>
+                  <option value="UI / UX Suggestion">UI / UX Suggestion</option>
+                  <option value="General Feedback">General Feedback</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="fbTitle">Summary</label>
+                <input
+                  id="fbTitle"
+                  class="input"
+                  type="text"
+                  required
+                  placeholder="e.g. Add isometric grid to Paper Styles"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="fbMessage">Details</label>
+                <textarea
+                  id="fbMessage"
+                  class="input"
+                  rows="4"
+                  required
+                  placeholder="Describe your idea, workflow, or steps to reproduce..."
+                ></textarea>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button type="submit" class="btn btn-primary">Send Feedback</button>
+                <button type="button" id="githubIssueBtn" class="btn btn-secondary">
+                  Submit via GitHub Issues
+                </button>
+                <button type="button" id="emailFeedbackBtn" class="btn btn-secondary">
+                  Send via Email
+                </button>
+              </div>
+
+              <div id="feedbackStatus" class="feedback-status" hidden></div>
+            </form>
+
+            <div class="card">
+              <h3 style="margin-top:0;">Recent Feedback Log</h3>
+              <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">
+                Submitted notes appear locally below and can be sent straight to GitHub Issues or
+                email.
+              </p>
+              <div id="recentFeedback" class="recent-feedback-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="./assets/icon.svg" alt="" style="width:20px;height:20px;border-radius:5px;" />
+          <span>© <span id="year"></span> InkWise by Aman Ranjan. Free on Windows.</span>
+        </div>
+        <div style="display:flex;gap:18px;flex-wrap:wrap;">
+          <a href="#features">Pro Features</a>
+          <a href="#compare">Why Free</a>
+          <a href="#feedback">Feedback</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a id="footerGithubLink" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
