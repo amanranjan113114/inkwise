@@ -5,7 +5,7 @@
  */
 window.INKWISE_DATA = {
   appName: 'InkWise',
-  tagline: 'Scribble to Erase, Laser Pointer, Pressure Sensitivity, Paper Styles & Hold-to-Draw Shapes — 100% free.',
+  tagline: 'Scribble to Erase, Laser Pointer, Pressure Sensitivity, Paper Styles & Hold-to-Draw Shapes - 100% free.',
 
   // Replace with your exact Microsoft Store product link once live:
   // Example: 'https://apps.microsoft.com/detail/9XXXXXXXXXXX'

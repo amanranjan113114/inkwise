@@ -1,15 +1,13 @@
 (function () {
   const data = window.INKWISE_DATA || {
     appName: 'InkWise',
-    currentVersion: '1.0.0',
     microsoftStoreUrl: 'https://apps.microsoft.com/search?query=InkWise',
     githubRepoUrl: 'https://github.com',
     formspreeEndpoint: '',
     feedbackEmail: 'support@example.com',
-    updates: [],
   };
 
-  // Light theme default + dark mode toggle
+  // Light theme default + toggle
   const savedTheme = localStorage.getItem('inkwise_site_theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
   const themeBtn = document.getElementById('themeToggle');
@@ -29,6 +27,15 @@
     });
   }
 
+  // Scroll-reactive floating glass header (matches Notewise video transition)
+  const siteHeader = document.getElementById('siteHeader');
+  const syncHeaderScroll = () => {
+    if (!siteHeader) return;
+    siteHeader.classList.toggle('is-scrolled', window.scrollY > 36);
+  };
+  syncHeaderScroll();
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+
   document.querySelectorAll('.js-store-link').forEach((el) => {
     el.setAttribute('href', data.microsoftStoreUrl);
   });
@@ -37,7 +44,184 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   if (ghFooter && data.githubRepoUrl) ghFooter.setAttribute('href', data.githubRepoUrl);
 
-  // Interactive Hero Showcase for ONLY the 5 features
+  // =========================================================================
+  // 1. TOP ANIMATED SHOWREEL (ONE FEATURE AT A TIME, AUTO-ADVANCES LIKE VIDEO)
+  // =========================================================================
+  const reelKeys = ['scribble', 'laser', 'pressure', 'papers', 'shapes'];
+  const reelMeta = {
+    scribble: {
+      title: 'InkWise Studio - Scribble to Erase',
+      html: `
+        <div class="reel-scene">
+          <svg viewBox="0 0 640 280" fill="none" class="demo-svg-anim">
+            <rect x="0" y="0" width="640" height="280" rx="12" fill="#ffffff"/>
+            <g stroke="#e2e8f0" stroke-width="1">
+              <line x1="24" y1="68" x2="616" y2="68"/><line x1="24" y1="116" x2="616" y2="116"/>
+              <line x1="24" y1="164" x2="616" y2="164"/><line x1="24" y1="212" x2="616" y2="212"/>
+            </g>
+            <text x="48" y="60" fill="#64748b" font-size="14" font-weight="600" font-family="Aspekta, Inter, sans-serif">Physics Formulas - Wave Velocity</text>
+            <text x="48" y="108" fill="#0f172a" font-size="22" font-weight="700" font-family="Fraunces, Georgia, serif">v = f × λ</text>
+            <g class="anim-ink-target">
+              <path d="M52 152 C110 120, 162 178, 224 138 C264 118, 304 176, 358 144" stroke="#1d6fe8" stroke-width="6" stroke-linecap="round"/>
+              <text x="382" y="156" fill="#0f172a" font-size="22" font-weight="700" font-family="Aspekta, Inter, sans-serif">wrong draft</text>
+            </g>
+            <path pathLength="100" class="anim-scribble-path" d="M44 156 C62 104, 88 104, 82 158 C76 194, 108 192, 128 134 C146 94, 172 96, 166 156 C160 194, 196 192, 218 134 C236 94, 260 96, 254 156 C248 194, 288 190, 310 134 C328 94, 354 98, 348 156 C342 192, 384 188, 404 134 C422 96, 448 100, 444 156 C440 190, 484 182, 514 128" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      `,
+    },
+    laser: {
+      title: 'InkWise Studio - Click-Activated Laser Pointer',
+      html: `
+        <div class="reel-scene">
+          <svg viewBox="0 0 640 280" fill="none" class="demo-svg-anim">
+            <rect x="0" y="0" width="640" height="280" rx="12" fill="#ffffff"/>
+            <rect x="44" y="42" width="200" height="190" rx="14" stroke="#cbd5e1" stroke-width="2" fill="#f8fafc"/>
+            <rect x="396" y="42" width="200" height="190" rx="14" stroke="#cbd5e1" stroke-width="2" fill="#f8fafc"/>
+            <path d="M244 137 H396" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="144" y="96" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700" font-family="Aspekta, Inter, sans-serif">Key Diagram</text>
+            <text x="496" y="96" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700" font-family="Aspekta, Inter, sans-serif">Summary Note</text>
+            <rect x="74" y="124" width="140" height="14" rx="7" fill="#e2e8f0"/>
+            <rect x="426" y="124" width="140" height="14" rx="7" fill="#e2e8f0"/>
+            <path pathLength="100" class="anim-laser-trail" d="M92 165 C170 72, 270 205, 360 112 C425 56, 488 182, 540 95" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round"/>
+            <g class="anim-laser-dot-wide">
+              <circle cx="0" cy="0" r="17" fill="rgba(239,68,68,0.24)"/>
+              <circle cx="0" cy="0" r="6.5" fill="#ef4444"/>
+            </g>
+            <rect x="190" y="238" width="260" height="28" rx="14" fill="rgba(239,68,68,0.1)"/>
+            <text x="320" y="256" text-anchor="middle" fill="#ef4444" font-size="12" font-weight="700" font-family="Aspekta, Inter, sans-serif">Visible only while clicked • Fades cleanly</text>
+          </svg>
+        </div>
+      `,
+    },
+    pressure: {
+      title: 'InkWise Studio - Stylus Pressure Sensitivity',
+      html: `
+        <div class="reel-scene">
+          <svg viewBox="0 0 640 280" fill="none" class="demo-svg-anim">
+            <rect x="0" y="0" width="640" height="280" rx="12" fill="#ffffff"/>
+            <text x="44" y="54" fill="#64748b" font-size="14" font-weight="700" font-family="Aspekta, Inter, sans-serif">Fountain &amp; Brush Pressure Modulation</text>
+            <g class="anim-pressure-ribbon">
+              <path d="M54 176 C125 90, 185 88, 240 132 C315 190, 385 182, 462 114 C506 76, 548 78, 582 112 C548 81, 507 82, 464 122 C387 198, 312 208, 234 142 C182 96, 125 93, 55 178 Z" fill="url(#pressureGrad)"/>
+            </g>
+            <defs>
+              <linearGradient id="pressureGrad" x1="54" y1="130" x2="582" y2="130" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1d6fe8"/>
+                <stop offset="55%" stop-color="#4f46e5"/>
+                <stop offset="100%" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+            <rect class="anim-pressure-pill" x="394" y="34" width="196" height="32" rx="16" fill="rgba(29,111,232,0.1)"/>
+            <text class="anim-pressure-pill" x="492" y="55" text-anchor="middle" fill="#1d6fe8" font-size="13" font-weight="700" font-family="Aspekta, Inter, sans-serif">Light (0.3×) → Heavy (1.8×)</text>
+          </svg>
+        </div>
+      `,
+    },
+    papers: {
+      title: 'InkWise Studio - Multiple Paper Styles',
+      html: `
+        <div class="reel-scene" style="padding:20px;">
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;height:240px;">
+            <div class="paper-swatch paper-blank ps-1" style="height:100%;font-size:12px;padding:14px;">
+              <div style="font-size:11px;color:#64748b;margin-top:24px;">Freeform</div>
+              <span>Blank</span>
+            </div>
+            <div class="paper-swatch paper-lined ps-2" style="height:100%;font-size:12px;padding:14px;">
+              <div style="font-size:11px;color:#64748b;margin-top:24px;">Ruled Notes</div>
+              <span>Lined</span>
+            </div>
+            <div class="paper-swatch paper-grid ps-3" style="height:100%;font-size:12px;padding:14px;">
+              <div style="font-size:11px;color:#64748b;margin-top:24px;">Graphs &amp; Math</div>
+              <span>Grid</span>
+            </div>
+            <div class="paper-swatch paper-dotted ps-4" style="height:100%;font-size:12px;padding:14px;">
+              <div style="font-size:11px;color:#92400e;margin-top:24px;">Cream Paper</div>
+              <span>Dotted</span>
+            </div>
+            <div class="paper-swatch paper-dark ps-5" style="height:100%;font-size:12px;padding:14px;">
+              <div style="font-size:11px;color:#94a3b8;margin-top:24px;">Dark Mode</div>
+              <span>Dark</span>
+            </div>
+          </div>
+        </div>
+      `,
+    },
+    shapes: {
+      title: 'InkWise Studio - Hold to Draw Shapes',
+      html: `
+        <div class="reel-scene">
+          <svg viewBox="0 0 640 280" fill="none" class="demo-svg-anim">
+            <rect x="0" y="0" width="640" height="280" rx="12" fill="#ffffff"/>
+            <path pathLength="100" class="anim-rough-shape" d="M248 138 C246 72, 312 62, 368 84 C416 106, 404 196, 332 204 C264 210, 242 172, 248 138" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
+            <circle class="anim-hold-pulse" cx="248" cy="138" r="14" fill="rgba(29,111,232,0.28)" stroke="#1d6fe8" stroke-width="3"/>
+            <g class="anim-snapped-shapes">
+              <circle cx="320" cy="134" r="72" stroke="#1d6fe8" stroke-width="5" fill="rgba(29,111,232,0.1)"/>
+              <text x="320" y="139" text-anchor="middle" fill="#1d6fe8" font-size="14" font-weight="700" font-family="Aspekta, Inter, sans-serif">Snapped Circle ✓</text>
+            </g>
+            <text x="320" y="254" text-anchor="middle" fill="#64748b" font-size="13" font-weight="600" font-family="Aspekta, Inter, sans-serif">Pause briefly at end of stroke → Auto-snaps to crisp geometry</text>
+          </svg>
+        </div>
+      `,
+    },
+  };
+
+  const reelScreen = document.getElementById('showreelScreen');
+  const reelCaption = document.getElementById('showreelCaption');
+  const reelProgress = document.getElementById('showreelProgress');
+  const reelWindow = document.getElementById('showreelWindow');
+  let activeReelIdx = 0;
+  let reelStart = performance.now();
+  let reelPaused = false;
+  const REEL_DURATION = 5000;
+
+  const selectReel = (idx) => {
+    activeReelIdx = ((idx % reelKeys.length) + reelKeys.length) % reelKeys.length;
+    const key = reelKeys[activeReelIdx];
+    const item = reelMeta[key];
+    if (reelScreen && item) reelScreen.innerHTML = item.html;
+    if (reelCaption && item) reelCaption.textContent = item.title;
+    document.querySelectorAll('.showreel-tab').forEach((btn) => {
+      const match = btn.getAttribute('data-reel') === key;
+      btn.classList.toggle('active', match);
+      btn.setAttribute('aria-selected', match ? 'true' : 'false');
+    });
+    reelStart = performance.now();
+  };
+
+  selectReel(0);
+  document.querySelectorAll('.showreel-tab').forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      selectReel(idx);
+    });
+  });
+
+  if (reelWindow) {
+    reelWindow.addEventListener('mouseenter', () => {
+      reelPaused = true;
+    });
+    reelWindow.addEventListener('mouseleave', () => {
+      reelPaused = false;
+      reelStart = performance.now();
+    });
+  }
+
+  const tickReel = (now) => {
+    if (!reelPaused) {
+      const elapsed = now - reelStart;
+      if (reelProgress) {
+        reelProgress.style.width = `${Math.min(100, (elapsed / REEL_DURATION) * 100)}%`;
+      }
+      if (elapsed >= REEL_DURATION) {
+        selectReel(activeReelIdx + 1);
+      }
+    }
+    requestAnimationFrame(tickReel);
+  };
+  requestAnimationFrame(tickReel);
+
+  // =========================================================================
+  // 2. LOWER INTERACTIVE TEST BOX (Scribble, Laser, Pressure, Paper Styles)
+  // =========================================================================
   const studioStage = document.getElementById('studioStage');
   let activeRaf = 0;
 
@@ -61,7 +245,6 @@
     return { ctx, w, h };
   };
 
-  // 1. Interactive Scribble to Erase Demo
   const initScribbleDemo = () => {
     const canvas = document.getElementById('demoCanvas');
     if (!canvas) return;
@@ -69,7 +252,7 @@
     if (!ctx) return;
 
     const makeSampleStrokes = () => [
-      { id: 1, color: '#4f46e5', points: [{ x: 48, y: 78 }, { x: 96, y: 54 }, { x: 145, y: 84 }, { x: 196, y: 58 }] },
+      { id: 1, color: '#1d6fe8', points: [{ x: 48, y: 78 }, { x: 96, y: 54 }, { x: 145, y: 84 }, { x: 196, y: 58 }] },
       { id: 2, color: '#0f172a', points: [{ x: 54, y: 152 }, { x: 112, y: 140 }, { x: 168, y: 160 }, { x: 228, y: 144 }] },
       { id: 3, color: '#0ea5e9', points: [{ x: Math.max(270, w * 0.56), y: 105 }, { x: Math.max(330, w * 0.68), y: 72 }, { x: Math.max(390, w * 0.8), y: 114 }] },
     ];
@@ -89,7 +272,13 @@
         ctx.lineJoin = 'round';
         ctx.beginPath();
         ctx.moveTo(st.points[0].x, st.points[0].y);
-        for (let i = 1; i < st.points.length; i++) ctx.lineTo(st.points[i].x, st.points[i].y);
+        for (let i = 1; i < st.points.length - 1; i++) {
+          const midX = (st.points[i].x + st.points[i + 1].x) / 2;
+          const midY = (st.points[i].y + st.points[i + 1].y) / 2;
+          ctx.quadraticCurveTo(st.points[i].x, st.points[i].y, midX, midY);
+        }
+        const lastPt = st.points[st.points.length - 1];
+        ctx.lineTo(lastPt.x, lastPt.y);
         ctx.stroke();
       }
       const badge = document.getElementById('scribbleStatus');
@@ -134,7 +323,7 @@
     canvas.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       canvas.setPointerCapture(e.pointerId);
-      current = { id: Date.now(), color: '#4f46e5', points: [ptFrom(e)] };
+      current = { id: Date.now(), color: '#1d6fe8', points: [ptFrom(e)] };
     });
     canvas.addEventListener('pointermove', (e) => {
       if (!current) return;
@@ -151,10 +340,10 @@
           return !(b.maxX >= sb.minX && b.minX <= sb.maxX && b.maxY >= sb.minY && b.minY <= sb.maxY);
         });
         const erased = before - strokes.length;
-        statusMsg = erased > 0 ? `Scribble detected — erased ${erased} stroke(s)!` : 'Scribble over an existing stroke to erase it';
+        statusMsg = erased > 0 ? `Scribble detected - erased ${erased} stroke(s)!` : 'Scribble over an existing stroke to erase it';
       } else {
         strokes.push(current);
-        statusMsg = 'Stroke added — now scribble back-and-forth across it to erase!';
+        statusMsg = 'Stroke added - now scribble back-and-forth across it to erase!';
       }
       current = null;
       redraw();
@@ -172,7 +361,6 @@
     }
   };
 
-  // 2. Interactive Laser Pointer Demo (visible only when clicked)
   const initLaserDemo = () => {
     const canvas = document.getElementById('demoCanvas');
     if (!canvas) return;
@@ -208,7 +396,6 @@
       trail = trail.filter((p) => now - p.born < 950);
 
       ctx.clearRect(0, 0, w, h);
-      // Sample diagram under laser
       ctx.save();
       ctx.strokeStyle = '#cbd5e1';
       ctx.lineWidth = 2;
@@ -219,7 +406,7 @@
       ctx.lineTo(Math.max(220, w * 0.48), 140);
       ctx.stroke();
       ctx.fillStyle = '#475569';
-      ctx.font = '700 13px "Segoe UI", sans-serif';
+      ctx.font = '700 13px "Aspekta", sans-serif';
       ctx.fillText('Input Signal', 68, 90);
       ctx.fillText('Output Result', Math.max(245, w * 0.48 + 34), 146);
       ctx.restore();
@@ -250,7 +437,6 @@
     activeRaf = requestAnimationFrame(loop);
   };
 
-  // 3. Interactive Pressure Sensitivity Demo
   const initPressureDemo = () => {
     const canvas = document.getElementById('demoCanvas');
     if (!canvas) return;
@@ -270,7 +456,7 @@
         const x2 = 36 + ((i + 1) / 65) * (w * 0.55);
         const y2 = 80 + Math.sin(((i + 1) / 65) * Math.PI * 2) * 24;
         const p = 0.2 + Math.sin(t * Math.PI) * 0.85;
-        ctx.strokeStyle = '#4f46e5';
+        ctx.strokeStyle = '#1d6fe8';
         ctx.lineWidth = Math.max(1.2, 4 * (0.45 + p * 0.9 * strength));
         ctx.lineCap = 'round';
         ctx.beginPath();
@@ -336,7 +522,6 @@
     }
   };
 
-  // 4. Interactive Multiple Paper Styles Demo
   let paperTpl = 'lined';
   let paperClr = 'white';
 
@@ -369,129 +554,6 @@
     }
   };
 
-  // 5. Interactive Hold-to-Draw Shapes Demo
-  const initHoldShapeDemo = () => {
-    const canvas = document.getElementById('demoCanvas');
-    if (!canvas) return;
-    const { ctx, w, h } = setupHiDpiCanvas(canvas);
-    if (!ctx) return;
-
-    let shapes = [
-      { kind: 'circle', x1: 60, y1: 55, x2: 145, y2: 140, color: '#4f46e5' },
-      { kind: 'rect', x1: 200, y1: 62, x2: 315, y2: 140, color: '#0ea5e9' },
-    ];
-    let livePts = null;
-    let holdTimer = null;
-
-    const recognizeRough = (pts) => {
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      for (const p of pts) {
-        if (p.x < minX) minX = p.x;
-        if (p.y < minY) minY = p.y;
-        if (p.x > maxX) maxX = p.x;
-        if (p.y > maxY) maxY = p.y;
-      }
-      const start = pts[0];
-      const end = pts[pts.length - 1];
-      const boxDiag = Math.hypot(maxX - minX, maxY - minY);
-      const startEnd = Math.hypot(end.x - start.x, end.y - start.y);
-      if (startEnd > boxDiag * 0.72) {
-        return { kind: 'line', x1: start.x, y1: start.y, x2: end.x, y2: end.y, color: '#4f46e5' };
-      }
-      const cx = (minX + maxX) / 2;
-      const cy = (minY + maxY) / 2;
-      const rx = (maxX - minX) / 2 || 1;
-      const ry = (maxY - minY) / 2 || 1;
-      let err = 0;
-      for (const p of pts) err += Math.abs(Math.hypot((p.x - cx) / rx, (p.y - cy) / ry) - 1);
-      if (err / pts.length < 0.22) {
-        return { kind: 'circle', x1: minX, y1: minY, x2: maxX, y2: maxY, color: '#0ea5e9' };
-      }
-      return { kind: 'rect', x1: minX, y1: minY, x2: maxX, y2: maxY, color: '#4f46e5' };
-    };
-
-    const drawAll = () => {
-      ctx.clearRect(0, 0, w, h);
-      for (const sh of shapes) {
-        ctx.strokeStyle = sh.color;
-        ctx.fillStyle = sh.color + '18';
-        ctx.lineWidth = 3.2;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        if (sh.kind === 'line') {
-          ctx.moveTo(sh.x1, sh.y1);
-          ctx.lineTo(sh.x2, sh.y2);
-          ctx.stroke();
-        } else if (sh.kind === 'circle') {
-          const cx = (sh.x1 + sh.x2) / 2;
-          const cy = (sh.y1 + sh.y2) / 2;
-          ctx.ellipse(cx, cy, Math.abs(sh.x2 - sh.x1) / 2, Math.abs(sh.y2 - sh.y1) / 2, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-        } else {
-          const x = Math.min(sh.x1, sh.x2);
-          const y = Math.min(sh.y1, sh.y2);
-          ctx.rect(x, y, Math.abs(sh.x2 - sh.x1), Math.abs(sh.y2 - sh.y1));
-          ctx.fill();
-          ctx.stroke();
-        }
-      }
-      if (livePts && livePts.length > 1) {
-        ctx.strokeStyle = '#334155';
-        ctx.lineWidth = 3;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(livePts[0].x, livePts[0].y);
-        for (let i = 1; i < livePts.length; i++) ctx.lineTo(livePts[i].x, livePts[i].y);
-        ctx.stroke();
-      }
-    };
-    drawAll();
-
-    const ptFrom = (e) => {
-      const r = canvas.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top };
-    };
-
-    canvas.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      canvas.setPointerCapture(e.pointerId);
-      livePts = [ptFrom(e)];
-    });
-    canvas.addEventListener('pointermove', (e) => {
-      if (!livePts) return;
-      livePts.push(ptFrom(e));
-      clearTimeout(holdTimer);
-      holdTimer = setTimeout(() => {
-        if (!livePts || livePts.length < 5) return;
-        shapes.push(recognizeRough(livePts));
-        livePts = null;
-        const msg = document.getElementById('holdShapeStatus');
-        if (msg) msg.textContent = 'Snapped into crisp shape!';
-        drawAll();
-      }, 450);
-      drawAll();
-    });
-    const endShape = () => {
-      clearTimeout(holdTimer);
-      if (livePts && livePts.length >= 6) {
-        shapes.push(recognizeRough(livePts));
-      }
-      livePts = null;
-      drawAll();
-    };
-    canvas.addEventListener('pointerup', endShape);
-    canvas.addEventListener('pointercancel', endShape);
-
-    const clearBtn = document.getElementById('clearShapeDemo');
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        shapes = [];
-        drawAll();
-      });
-    }
-  };
-
   const renderStudioTab = (tabKey) => {
     if (!studioStage) return;
     stopAnim();
@@ -517,7 +579,7 @@
       studioStage.innerHTML = `
         <div class="live-canvas-wrap">
           <div class="live-toolbar">
-            <span style="font-size:12px;font-weight:700;color:var(--danger);">Click and drag anywhere below — laser beam appears only while clicked and fades cleanly</span>
+            <span style="font-size:12px;font-weight:700;color:var(--danger);">Click and drag anywhere below - laser beam appears only while clicked and fades cleanly</span>
           </div>
           <div class="live-paper">
             <canvas id="demoCanvas"></canvas>
@@ -549,62 +611,45 @@
       return;
     }
 
-    if (tabKey === 'papers') {
-      studioStage.innerHTML = `
-        <div class="live-canvas-wrap">
-          <div class="live-toolbar">
-            <div class="tool-group">
-              ${['blank', 'lined', 'grid', 'dotted', 'cornell']
-                .map((t) => `<button type="button" class="canvas-btn js-paper-tpl ${paperTpl === t ? 'active' : ''}" data-tpl="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`)
-                .join('')}
-            </div>
-            <div class="tool-group">
-              ${[
-                ['white', '#ffffff', 'White'],
-                ['cream', '#fdf8ec', 'Cream'],
-                ['dark', '#161b26', 'Dark'],
-              ]
-                .map(([c, hex, label]) => `<button type="button" class="ink-swatch js-paper-clr ${paperClr === c ? 'active' : ''}" data-clr="${c}" style="background:${hex};border:1px solid var(--border);" title="${label} Paper"></button>`)
-                .join('')}
-            </div>
-          </div>
-          <div id="paperPreviewSheet" class="live-paper" style="padding:28px 34px;display:flex;flex-direction:column;justify-content:center;">
-            <div style="font-size:18px;font-weight:800;">5 Templates × 3 Paper Colors</div>
-            <div style="font-size:13px;opacity:0.8;margin-top:6px;">Switch between Blank, Lined, Grid, Dotted, and Cornell across White, Cream, and Dark paper themes on any page.</div>
-          </div>
-        </div>
-      `;
-      applyPaperStyle();
-      document.querySelectorAll('.js-paper-tpl').forEach((b) => {
-        b.addEventListener('click', () => {
-          paperTpl = b.getAttribute('data-tpl') || 'lined';
-          document.querySelectorAll('.js-paper-tpl').forEach((x) => x.classList.toggle('active', x === b));
-          applyPaperStyle();
-        });
-      });
-      document.querySelectorAll('.js-paper-clr').forEach((b) => {
-        b.addEventListener('click', () => {
-          paperClr = b.getAttribute('data-clr') || 'white';
-          document.querySelectorAll('.js-paper-clr').forEach((x) => x.classList.toggle('active', x === b));
-          applyPaperStyle();
-        });
-      });
-      return;
-    }
-
     studioStage.innerHTML = `
       <div class="live-canvas-wrap">
         <div class="live-toolbar">
-          <span id="holdShapeStatus" style="font-size:12px;font-weight:700;color:var(--accent);">Draw a rough line, rectangle, or circle and pause ~0.5s to snap into a clean shape</span>
-          <button type="button" id="clearShapeDemo" class="canvas-btn">Clear</button>
+          <div class="tool-group">
+            ${['blank', 'lined', 'grid', 'dotted', 'cornell']
+              .map((t) => `<button type="button" class="canvas-btn js-paper-tpl ${paperTpl === t ? 'active' : ''}" data-tpl="${t}">${t[0].toUpperCase() + t.slice(1)}</button>`)
+              .join('')}
+          </div>
+          <div class="tool-group">
+            ${[
+              ['white', '#ffffff', 'White'],
+              ['cream', '#fdf8ec', 'Cream'],
+              ['dark', '#161b26', 'Dark'],
+            ]
+              .map(([c, hex, label]) => `<button type="button" class="ink-swatch js-paper-clr ${paperClr === c ? 'active' : ''}" data-clr="${c}" style="background:${hex};border:1px solid var(--border);" title="${label} Paper"></button>`)
+              .join('')}
+          </div>
         </div>
-        <div class="live-paper">
-          <canvas id="demoCanvas"></canvas>
-          <span class="paper-hint">Interactive Hold-to-Draw Shape Recognition pad</span>
+        <div id="paperPreviewSheet" class="live-paper" style="padding:28px 34px;display:flex;flex-direction:column;justify-content:center;">
+          <div style="font-size:18px;font-weight:800;">5 Templates × 3 Paper Colors</div>
+          <div style="font-size:13px;opacity:0.8;margin-top:6px;">Switch between Blank, Lined, Grid, Dotted, and Cornell across White, Cream, and Dark paper themes on any page.</div>
         </div>
       </div>
     `;
-    requestAnimationFrame(initHoldShapeDemo);
+    applyPaperStyle();
+    document.querySelectorAll('.js-paper-tpl').forEach((b) => {
+      b.addEventListener('click', () => {
+        paperTpl = b.getAttribute('data-tpl') || 'lined';
+        document.querySelectorAll('.js-paper-tpl').forEach((x) => x.classList.toggle('active', x === b));
+        applyPaperStyle();
+      });
+    });
+    document.querySelectorAll('.js-paper-clr').forEach((b) => {
+      b.addEventListener('click', () => {
+        paperClr = b.getAttribute('data-clr') || 'white';
+        document.querySelectorAll('.js-paper-clr').forEach((x) => x.classList.toggle('active', x === b));
+        applyPaperStyle();
+      });
+    });
   };
 
   renderStudioTab('scribble');
@@ -620,7 +665,29 @@
     });
   });
 
-  // Feedback Rating, Local Log, GitHub Issue & Email Submission
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal-card');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    revealEls.forEach((el, idx) => {
+      el.style.transitionDelay = `${idx * 65}ms`;
+      io.observe(el);
+    });
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // Feedback Section
   let rating = 5;
   const starBtns = document.querySelectorAll('.star-btn');
   const syncStars = () => {
