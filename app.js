@@ -2,9 +2,9 @@
   const data = window.INKWISE_DATA || {
     appName: 'InkWise',
     microsoftStoreUrl: 'https://apps.microsoft.com/detail/9PG41QXWQKGT',
-    githubRepoUrl: 'https://github.com',
+    githubRepoUrl: 'https://github.com/amanranjan113114/inkwise',
     formspreeEndpoint: '',
-    feedbackEmail: 'support@example.com',
+    feedbackEmail: 'team.inkwise@gmail.com',
   };
 
   // Light theme default + toggle

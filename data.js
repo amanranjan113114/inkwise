@@ -10,12 +10,12 @@ window.INKWISE_DATA = {
   // Live Microsoft Store listing URL:
   microsoftStoreUrl: 'https://apps.microsoft.com/detail/9PG41QXWQKGT',
 
-  // Optional: Your GitHub repository URL (used for "Submit via GitHub Issue" in Feedback)
-  githubRepoUrl: 'https://github.com/your-username/inkwise',
+  // Your GitHub repository URL (used for Footer link & "Submit via GitHub Issues")
+  githubRepoUrl: 'https://github.com/amanranjan113114/inkwise',
 
   // Optional: Formspree endpoint for direct in-page feedback submissions
   formspreeEndpoint: '',
 
   // Contact / support email for feedback
-  feedbackEmail: 'support@example.com',
+  feedbackEmail: 'team.inkwise@gmail.com',
 };
