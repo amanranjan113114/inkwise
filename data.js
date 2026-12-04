@@ -7,9 +7,8 @@ window.INKWISE_DATA = {
   appName: 'InkWise',
   tagline: 'Scribble to Erase, Laser Pointer, Pressure Sensitivity, Paper Styles & Hold-to-Draw Shapes - 100% free.',
 
-  // Replace with your exact Microsoft Store product link once live:
-  // Example: 'https://apps.microsoft.com/detail/9XXXXXXXXXXX'
-  microsoftStoreUrl: 'https://apps.microsoft.com/search?query=InkWise',
+  // Live Microsoft Store listing URL:
+  microsoftStoreUrl: 'https://apps.microsoft.com/detail/9PG41QXWQKGT',
 
   // Optional: Your GitHub repository URL (used for "Submit via GitHub Issue" in Feedback)
   githubRepoUrl: 'https://github.com/your-username/inkwise',

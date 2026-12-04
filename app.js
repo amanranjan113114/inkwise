@@ -1,7 +1,7 @@
 (function () {
   const data = window.INKWISE_DATA || {
     appName: 'InkWise',
-    microsoftStoreUrl: 'https://apps.microsoft.com/search?query=InkWise',
+    microsoftStoreUrl: 'https://apps.microsoft.com/detail/9PG41QXWQKGT',
     githubRepoUrl: 'https://github.com',
     formspreeEndpoint: '',
     feedbackEmail: 'support@example.com',
