@@ -952,8 +952,13 @@ a {
 .star-btn { border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-muted); border-radius: 8px; width: 36px; height: 36px; font-size: 18px; cursor: pointer; }
 .star-btn.active { color: #f59e0b; border-color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
 .feedback-status { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: rgba(16, 185, 129, 0.14); color: var(--success); font-size: 13px; font-weight: 600; }
-.recent-feedback-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-.recent-feedback-item { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 13px; }
+.recent-feedback-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; max-height: 360px; overflow-y: auto; }
+.shared-feed-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.recent-feedback-item { display: block; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 13px; transition: border-color 0.15s, transform 0.12s; }
+a.recent-feedback-item:hover { border-color: var(--accent); transform: translateY(-1px); }
+.feed-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }
+.feed-badge-open { background: rgba(16, 185, 129, 0.14); color: var(--success); }
+.feed-badge-closed { background: var(--accent-soft); color: var(--accent); }
 
 /* Notewise-Style Dark Rounded Footer Card + Yellow Sticky Note */
 .dark-footer-wrap {

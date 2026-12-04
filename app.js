@@ -703,42 +703,100 @@
     });
   });
 
-  const RECENT_KEY = 'inkwise_recent_feedback';
   const recentContainer = document.getElementById('recentFeedback');
-  const loadRecentFeedback = () => {
-    try {
-      const parsed = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
-      return Array.isArray(parsed) ? parsed : [];
-    } catch {
-      return [];
-    }
+  const allFeedbackLink = document.getElementById('allFeedbackLink');
+  const refreshFeedbackBtn = document.getElementById('refreshFeedbackBtn');
+
+  const getGithubOwnerRepo = () => {
+    const raw = (data.githubRepoUrl || '').trim().replace(/\/+$/, '');
+    const m = raw.match(/github\.com\/([^/]+)\/([^/]+)/i);
+    return m ? { owner: m[1], repo: m[2], url: `https://github.com/${m[1]}/${m[2]}` } : null;
   };
 
-  const renderRecentFeedback = () => {
+  const repoInfo = getGithubOwnerRepo();
+  if (allFeedbackLink && repoInfo) {
+    allFeedbackLink.setAttribute('href', `${repoInfo.url}/issues`);
+  }
+
+  const extractBodyPreview = (rawBody) => {
+    if (!rawBody) return '';
+    const cleaned = rawBody
+      .split(/\r?\n/)
+      .filter((line) => !line.startsWith('**Rating:**') && !line.startsWith('**Category:**'))
+      .join(' ')
+      .trim();
+    return cleaned.length > 140 ? `${cleaned.slice(0, 140)}...` : cleaned;
+  };
+
+  const loadPublicFeedback = async () => {
     if (!recentContainer) return;
-    const list = loadRecentFeedback();
-    if (list.length === 0) {
+    if (!repoInfo) {
       recentContainer.innerHTML =
-        '<div class="recent-feedback-item" style="color:var(--text-muted);">No feedback submitted yet. Share an idea on the left!</div>';
+        '<div class="recent-feedback-item" style="color:var(--text-muted);">Set a GitHub repository URL in data.js to display shared community feedback.</div>';
       return;
     }
-    recentContainer.innerHTML = list
-      .slice(0, 5)
-      .map(
-        (item) => `
-        <div class="recent-feedback-item">
-          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-            <strong>${escapeHtml(item.type)}</strong>
-            <span style="color:#f59e0b;">${'★'.repeat(item.rating)}</span>
-          </div>
-          <div style="font-weight:600;">${escapeHtml(item.title)}</div>
-          <div style="color:var(--text-secondary);margin-top:2px;">${escapeHtml(item.message)}</div>
-        </div>
-      `
-      )
-      .join('');
+
+    recentContainer.innerHTML =
+      '<div class="recent-feedback-item" style="color:var(--text-muted);">Loading shared community feedback...</div>';
+
+    try {
+      const apiUrl = `https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/issues?state=all&per_page=8&sort=created&direction=desc`;
+      const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) {
+        if (res.status === 404) {
+          recentContainer.innerHTML =
+            '<div class="recent-feedback-item" style="color:var(--text-muted);">Shared feedback feed will appear here as soon as the GitHub repository <code>' +
+            escapeHtml(`${repoInfo.owner}/${repoInfo.repo}`) +
+            '</code> is public and receives its first feedback.</div>';
+          return;
+        }
+        throw new Error(`HTTP ${res.status}`);
+      }
+
+      const rawItems = await res.json();
+      const issues = Array.isArray(rawItems) ? rawItems.filter((it) => !it.pull_request) : [];
+      if (issues.length === 0) {
+        recentContainer.innerHTML =
+          '<div class="recent-feedback-item" style="color:var(--text-muted);">No shared feedback yet - be the first to post an idea!</div>';
+        return;
+      }
+
+      recentContainer.innerHTML = issues
+        .map((it) => {
+          const ratingMatch = (it.body || '').match(/\*\*Rating:\*\*\s*([★]+)/);
+          const stars = ratingMatch ? ratingMatch[1] : '';
+          const snippet = extractBodyPreview(it.body || '');
+          const isOpen = it.state === 'open';
+          const dateStr = it.created_at ? new Date(it.created_at).toLocaleDateString() : '';
+          const author = it.user && it.user.login ? `@${it.user.login}` : 'user';
+          return `
+            <a class="recent-feedback-item" href="${escapeHtml(it.html_url)}" target="_blank" rel="noopener noreferrer">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                <span class="feed-badge ${isOpen ? 'feed-badge-open' : 'feed-badge-closed'}">${isOpen ? 'Open' : 'Resolved'}</span>
+                ${stars ? `<span style="color:#f59e0b;font-size:12px;">${escapeHtml(stars)}</span>` : ''}
+              </div>
+              <div style="font-weight:700;color:var(--text);">${escapeHtml(it.title || 'Feedback')}</div>
+              ${snippet ? `<div style="color:var(--text-secondary);margin-top:3px;font-size:12px;">${escapeHtml(snippet)}</div>` : ''}
+              <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--text-muted);">
+                <span>${escapeHtml(author)} • ${escapeHtml(dateStr)}</span>
+                <span>${Number(it.comments || 0)} repl${Number(it.comments || 0) === 1 ? 'y' : 'ies'}</span>
+              </div>
+            </a>
+          `;
+        })
+        .join('');
+    } catch {
+      recentContainer.innerHTML =
+        '<div class="recent-feedback-item" style="color:var(--text-muted);">Unable to load shared GitHub feedback right now. Try refreshing or view directly on GitHub.</div>';
+    }
   };
-  renderRecentFeedback();
+  void loadPublicFeedback();
+
+  if (refreshFeedbackBtn) {
+    refreshFeedbackBtn.addEventListener('click', () => {
+      void loadPublicFeedback();
+    });
+  }
 
   const feedbackForm = document.getElementById('feedbackForm');
   const statusEl = document.getElementById('feedbackStatus');
@@ -756,50 +814,37 @@
     statusEl.hidden = false;
   };
 
+  const openGitHubFeedbackIssue = (p) => {
+    const issueTitle = encodeURIComponent(`[${p.type}] ${p.title || 'InkWise Feedback'}`);
+    const issueBody = encodeURIComponent(
+      `**Rating:** ${'★'.repeat(p.rating)} (${p.rating}/5)\n**Category:** ${p.type}\n\n${p.message}`
+    );
+    const base = repoInfo ? repoInfo.url : (data.githubRepoUrl || 'https://github.com').replace(/\/$/, '');
+    window.open(`${base}/issues/new?title=${issueTitle}&body=${issueBody}`, '_blank', 'noopener,noreferrer');
+  };
+
   if (feedbackForm) {
     feedbackForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const payload = getFormPayload();
-      const existing = loadRecentFeedback();
-      localStorage.setItem(RECENT_KEY, JSON.stringify([payload, ...existing].slice(0, 10)));
-      renderRecentFeedback();
 
       if (data.formspreeEndpoint) {
         try {
-          const res = await fetch(data.formspreeEndpoint, {
+          await fetch(data.formspreeEndpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify(payload),
           });
-          if (res.ok) {
-            showStatus('Thank you! Your feedback has been sent.');
-            feedbackForm.reset();
-            rating = 5;
-            syncStars();
-            return;
-          }
         } catch {
-          // Fall back below
+          // Non-fatal
         }
       }
 
-      showStatus('Feedback saved! Click "Submit via GitHub Issues" or "Send via Email" to send it directly.');
+      openGitHubFeedbackIssue(payload);
+      showStatus('Opened GitHub Issue form - submit it there, then click Refresh to see it live for all users!');
       feedbackForm.reset();
       rating = 5;
       syncStars();
-    });
-  }
-
-  const ghIssueBtn = document.getElementById('githubIssueBtn');
-  if (ghIssueBtn) {
-    ghIssueBtn.addEventListener('click', () => {
-      const p = getFormPayload();
-      const issueTitle = encodeURIComponent(`[${p.type}] ${p.title || 'InkWise Feedback'}`);
-      const issueBody = encodeURIComponent(
-        `**Rating:** ${'★'.repeat(p.rating)} (${p.rating}/5)\n**Category:** ${p.type}\n\n${p.message}`
-      );
-      const base = (data.githubRepoUrl || 'https://github.com').replace(/\/$/, '');
-      window.open(`${base}/issues/new?title=${issueTitle}&body=${issueBody}`, '_blank', 'noopener,noreferrer');
     });
   }
 

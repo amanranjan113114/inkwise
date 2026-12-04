@@ -345,10 +345,7 @@
               </div>
 
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <button type="submit" class="btn btn-primary">Send Feedback</button>
-                <button type="button" id="githubIssueBtn" class="btn btn-secondary">
-                  Submit via GitHub Issues
-                </button>
+                <button type="submit" class="btn btn-primary">Post Public Feedback</button>
                 <button type="button" id="emailFeedbackBtn" class="btn btn-secondary">
                   Send via Email
                 </button>
@@ -358,12 +355,27 @@
             </form>
 
             <div class="card">
-              <h3 style="margin-top:0;">Recent Feedback Log</h3>
-              <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;">
-                Submitted notes appear locally below and can be sent straight to GitHub Issues or
-                email.
+              <div class="shared-feed-header">
+                <h3 style="margin:0;">Shared Community Feedback</h3>
+                <button type="button" id="refreshFeedbackBtn" class="canvas-btn" title="Refresh public feedback">
+                  Refresh
+                </button>
+              </div>
+              <p style="font-size:13px;color:var(--text-muted);margin:6px 0 12px;">
+                Public feedback shared by InkWise users across all browsers via GitHub Issues.
               </p>
               <div id="recentFeedback" class="recent-feedback-list"></div>
+              <div style="margin-top:12px;text-align:right;">
+                <a
+                  id="allFeedbackLink"
+                  href="https://github.com/amanranjan113114/inkwise/issues"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="font-size:12px;font-weight:700;color:var(--accent);"
+                >
+                  View all on GitHub →
+                </a>
+              </div>
             </div>
           </div>
         </div>
