@@ -39,6 +39,16 @@
   document.querySelectorAll('.js-store-link').forEach((el) => {
     el.setAttribute('href', data.microsoftStoreUrl);
   });
+  document.querySelectorAll('.js-android-link').forEach((el) => {
+    if (data.androidApkUrl) {
+      el.setAttribute('href', data.androidApkUrl);
+    }
+  });
+  document.querySelectorAll('.js-android-meta').forEach((el) => {
+    const ver = data.androidVersion || '1.0.0';
+    const size = data.androidApkSize || '1.6 MB';
+    el.textContent = `v${ver} Signed APK • ${size} • Android 8.0+ Tablets`;
+  });
   const yearEl = document.getElementById('year');
   const ghFooter = document.getElementById('footerGithubLink');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

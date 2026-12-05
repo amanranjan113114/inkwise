@@ -10,6 +10,11 @@ window.INKWISE_DATA = {
   // Live Microsoft Store listing URL:
   microsoftStoreUrl: 'https://apps.microsoft.com/detail/9PG41QXWQKGT',
 
+  // Direct Android Tablet APK download (hosted alongside the site or via GitHub Releases):
+  androidApkUrl: './downloads/InkWise-Tablet-v1.0.0.apk',
+  androidVersion: '1.0.0',
+  androidApkSize: '1.6 MB',
+
   // Your GitHub repository URL (used for Footer link & "Submit via GitHub Issues")
   githubRepoUrl: 'https://github.com/amanranjan113114/inkwise',
 
