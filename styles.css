@@ -188,6 +188,92 @@ a {
   gap: 8px;
 }
 
+.download-menu-wrap {
+  position: relative;
+}
+
+.download-menu-trigger svg {
+  transition: transform 0.18s ease;
+}
+
+.download-menu-trigger[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.download-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 268px;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 80;
+}
+
+.download-dropdown[hidden] {
+  display: none;
+}
+
+.download-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background 0.15s;
+}
+
+.download-dropdown-item:hover {
+  background: var(--surface-alt);
+}
+
+.dd-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.dd-win {
+  background: #111827;
+}
+
+[data-theme='dark'] .dd-win {
+  background: #ffffff;
+  color: #111827;
+}
+
+.dd-apk {
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+}
+
+.dd-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.dd-text strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.dd-text small {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -927,6 +1013,17 @@ a {
 .compare-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--text-secondary); }
 .compare-list.good li::before { content: '✓ '; color: var(--success); font-weight: 800; }
 .compare-list.bad li::before { content: '✕ '; color: var(--danger); font-weight: 800; }
+
+.compare-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.compare-actions .btn {
+  width: 100%;
+}
 
 /* Final CTA & Feedback */
 .final-cta-block {

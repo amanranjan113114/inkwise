@@ -262,8 +262,8 @@
     const pagePayload = buildPayload('pageview', geo, sessionInfo);
     sendBeaconPayload(pagePayload, false);
 
-    // Track outbound Microsoft Store download clicks
-    document.querySelectorAll('.js-store-link').forEach((link) => {
+    // Track outbound Windows Store & Android APK download clicks
+    document.querySelectorAll('.js-store-link, .js-android-link').forEach((link) => {
       link.addEventListener('click', () => {
         if (localStorage.getItem(OPTOUT_KEY) === '1') return;
         const clickPayload = buildPayload('download_click', geo, {

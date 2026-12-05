@@ -39,16 +39,56 @@
   document.querySelectorAll('.js-store-link').forEach((el) => {
     el.setAttribute('href', data.microsoftStoreUrl);
   });
+  const androidVer = data.androidVersion || '1.0.0';
+  const androidSize = data.androidApkSize || '1.6 MB';
+  const androidFilename = data.androidApkUrl ? data.androidApkUrl.split('/').pop() : `InkWise-Tablet-v${androidVer}.apk`;
+
   document.querySelectorAll('.js-android-link').forEach((el) => {
     if (data.androidApkUrl) {
       el.setAttribute('href', data.androidApkUrl);
+      el.setAttribute('download', androidFilename);
     }
   });
   document.querySelectorAll('.js-android-meta').forEach((el) => {
-    const ver = data.androidVersion || '1.0.0';
-    const size = data.androidApkSize || '1.6 MB';
-    el.textContent = `v${ver} Signed APK • ${size} • Android 8.0+ Tablets`;
+    el.textContent = `v${androidVer} Signed APK • ${androidSize} • Android 8.0+ Tablets`;
   });
+  document.querySelectorAll('.js-android-cta').forEach((el) => {
+    el.textContent = `Android Tablet APK (${androidSize})`;
+  });
+  document.querySelectorAll('.js-android-short').forEach((el) => {
+    el.textContent = `v${androidVer} • ${androidSize} Direct APK`;
+  });
+  document.querySelectorAll('.js-android-size').forEach((el) => {
+    el.textContent = androidSize;
+  });
+
+  // Header Download Free dropdown (Windows Store + Android Tablet APK)
+  const downloadWrap = document.getElementById('headerDownloadWrap');
+  const downloadBtn = document.getElementById('headerDownloadBtn');
+  const downloadMenu = document.getElementById('headerDownloadMenu');
+  if (downloadWrap && downloadBtn && downloadMenu) {
+    const setMenuOpen = (open) => {
+      downloadMenu.hidden = !open;
+      downloadBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    downloadBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenuOpen(downloadMenu.hidden);
+    });
+    downloadMenu.querySelectorAll('a').forEach((item) => {
+      item.addEventListener('click', () => setMenuOpen(false));
+    });
+    document.addEventListener('click', (e) => {
+      if (!downloadMenu.hidden && !downloadWrap.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !downloadMenu.hidden) {
+        setMenuOpen(false);
+      }
+    });
+  }
   const yearEl = document.getElementById('year');
   const ghFooter = document.getElementById('footerGithubLink');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

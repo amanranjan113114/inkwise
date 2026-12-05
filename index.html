@@ -39,14 +39,56 @@
           >
             ☾
           </button>
-          <a
-            class="btn btn-primary btn-sm js-store-link"
-            href="https://apps.microsoft.com/detail/9PG41QXWQKGT"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Download Free
-          </a>
+          <div class="download-menu-wrap" id="headerDownloadWrap">
+            <button
+              type="button"
+              id="headerDownloadBtn"
+              class="btn btn-primary btn-sm download-menu-trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="headerDownloadMenu"
+            >
+              <span>Download Free</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="download-dropdown" id="headerDownloadMenu" role="menu" hidden>
+              <a
+                class="download-dropdown-item js-store-link"
+                href="https://apps.microsoft.com/detail/9PG41QXWQKGT"
+                target="_blank"
+                rel="noopener noreferrer"
+                role="menuitem"
+              >
+                <span class="dd-icon dd-win" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2 3.5h9v9H2v-9zm11 0h9v9h-9v-9zM2 14.5h9v9H2v-9zm11 0h9v9h-9v-9z" />
+                  </svg>
+                </span>
+                <span class="dd-text">
+                  <strong>Windows 10 &amp; 11</strong>
+                  <small>Microsoft Store • Free</small>
+                </span>
+              </a>
+              <a
+                class="download-dropdown-item js-android-link"
+                href="./downloads/InkWise-Tablet-v1.0.0.apk"
+                download="InkWise-Tablet-v1.0.0.apk"
+                role="menuitem"
+              >
+                <span class="dd-icon dd-apk" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.02 10.97 2.41 13.5 2.08 16.5h19.84c-.33-3-1.94-5.53-4.32-7.02zM8.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                  </svg>
+                </span>
+                <span class="dd-text">
+                  <strong>Android Tablet APK</strong>
+                  <small class="js-android-short">v1.0.0 • 1.6 MB Direct APK</small>
+                </span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -106,7 +148,7 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M2 3.5h9v9H2v-9zm11 0h9v9h-9v-9zM2 14.5h9v9H2v-9zm11 0h9v9h-9v-9z" />
                   </svg>
-                  <span>Windows Store (Free)</span>
+                  <span>Download for Windows</span>
                 </a>
 
                 <a
@@ -117,7 +159,7 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.02 10.97 2.41 13.5 2.08 16.5h19.84c-.33-3-1.94-5.53-4.32-7.02zM8.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
                   </svg>
-                  <span>Android Tablet APK (1.6 MB)</span>
+                  <span class="js-android-cta">Android Tablet APK (1.6 MB)</span>
                 </a>
               </div>
 
@@ -250,8 +292,8 @@
                 <div style="display:flex;align-items:center;gap:10px;">
                   <img src="./assets/icon.svg" alt="" style="width:28px;height:28px;border-radius:7px;" />
                   <div>
-                    <h3>InkWise for Windows</h3>
-                    <span>Microsoft Store Edition</span>
+                    <h3>InkWise (Windows &amp; Android)</h3>
+                    <span>Microsoft Store &amp; Direct Tablet APK</span>
                   </div>
                 </div>
                 <div class="price-tag">$0 <span>/ forever</span></div>
@@ -264,15 +306,29 @@
                 <li><strong>Free</strong> Hold-to-Draw automatic shape snapping</li>
                 <li><strong>Zero</strong> subscriptions, ads, or sign-in walls</li>
               </ul>
-              <a
-                class="btn btn-primary js-store-link"
-                style="width:100%;"
-                href="https://apps.microsoft.com/detail/9PG41QXWQKGT"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Download InkWise Free on Microsoft Store →
-              </a>
+              <div class="compare-actions">
+                <a
+                  class="btn btn-store js-store-link"
+                  href="https://apps.microsoft.com/detail/9PG41QXWQKGT"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M2 3.5h9v9H2v-9zm11 0h9v9h-9v-9zM2 14.5h9v9H2v-9zm11 0h9v9h-9v-9z" />
+                  </svg>
+                  <span>Download for Windows (Free)</span>
+                </a>
+                <a
+                  class="btn btn-android js-android-link"
+                  href="./downloads/InkWise-Tablet-v1.0.0.apk"
+                  download="InkWise-Tablet-v1.0.0.apk"
+                >
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.02 10.97 2.41 13.5 2.08 16.5h19.84c-.33-3-1.94-5.53-4.32-7.02zM8.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                  </svg>
+                  <span class="js-android-cta">Android Tablet APK (1.6 MB)</span>
+                </a>
+              </div>
             </div>
 
             <div class="compare-card reveal-card">
@@ -303,19 +359,25 @@
             <h2>Think cleanly,<br />Write freely.</h2>
             <div class="final-cta-actions">
               <a
-                class="btn btn-primary js-store-link"
+                class="btn btn-store js-store-link"
                 href="https://apps.microsoft.com/detail/9PG41QXWQKGT"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Get Windows App Free
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M2 3.5h9v9H2v-9zm11 0h9v9h-9v-9zM2 14.5h9v9H2v-9zm11 0h9v9h-9v-9z" />
+                </svg>
+                <span>Download for Windows</span>
               </a>
               <a
                 class="btn btn-android js-android-link"
                 href="./downloads/InkWise-Tablet-v1.0.0.apk"
                 download="InkWise-Tablet-v1.0.0.apk"
               >
-                Download Android Tablet APK
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C4.02 10.97 2.41 13.5 2.08 16.5h19.84c-.33-3-1.94-5.53-4.32-7.02zM8.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                </svg>
+                <span class="js-android-cta">Android Tablet APK (1.6 MB)</span>
               </a>
             </div>
 
@@ -325,7 +387,7 @@
                 <span class="android-meta-pill js-android-meta">v1.0.0 Signed APK • 1.6 MB • Android 8.0+ Tablets</span>
               </div>
               <ol class="android-steps">
-                <li>Tap <strong>Download Android Tablet APK</strong> above on your tablet (or copy the file over).</li>
+                <li>Tap <strong>Android Tablet APK (<span class="js-android-size">1.6 MB</span>)</strong> above on your tablet (or copy the file over).</li>
                 <li>Open <code>InkWise-Tablet-v1.0.0.apk</code> from Notifications or your Files app and tap <strong>Settings → Allow from this source</strong> if prompted.</li>
                 <li>Tap <strong>Install</strong> and start taking notes, annotating PDFs, and backing up to <code>.zip</code> offline.</li>
               </ol>
@@ -433,10 +495,15 @@
 
           <div class="footer-links-cols">
             <div>
+              <h4>DOWNLOAD</h4>
+              <a class="js-store-link" href="https://apps.microsoft.com/detail/9PG41QXWQKGT" target="_blank" rel="noopener noreferrer">Windows (Microsoft Store)</a>
+              <a class="js-android-link" href="./downloads/InkWise-Tablet-v1.0.0.apk" download="InkWise-Tablet-v1.0.0.apk">Android Tablet (.apk)</a>
+              <a href="#android-download">Android Install Guide</a>
+            </div>
+            <div>
               <h4>EXPLORE</h4>
               <a href="#showreelWindow">Showreel</a>
               <a href="#playground">Try Live</a>
-              <a href="#android-download">Android APK</a>
               <a href="#compare">Why Free</a>
             </div>
             <div>
@@ -452,7 +519,7 @@
           </div>
 
           <div class="footer-bottom">
-            <span>© <span id="year"></span> InkWise by Aman Ranjan. Free on Windows. Website visits use cookieless analytics (<a href="./privacy.html#website-analytics" style="color:inherit;text-decoration:underline;">Privacy &amp; Opt-Out</a>).</span>
+            <span>© <span id="year"></span> InkWise by Aman Ranjan. Free on Windows &amp; Android Tablets. Website visits use cookieless analytics (<a href="./privacy.html#website-analytics" style="color:inherit;text-decoration:underline;">Privacy &amp; Opt-Out</a>).</span>
           </div>
         </div>
       </div>
