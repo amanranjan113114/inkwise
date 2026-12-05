@@ -30,13 +30,14 @@
           <div class="section-tag">InkWise Privacy Policy</div>
           <h1 style="margin:0 0 8px;font-size:32px;letter-spacing:-0.02em;">Your notes stay strictly on your device.</h1>
           <p style="color:var(--text-muted);font-size:13px;margin:0 0 24px;">
-            Effective Date: December 1, 2026 • Developer: Aman Ranjan
+            Effective Date: December 5, 2026 • Developer: Aman Ranjan
           </p>
 
-          <h3>1. No Personal Data Collection</h3>
+          <h3>1. InkWise Windows App — Zero Personal Data Collection</h3>
           <p style="color:var(--text-secondary);">
-            InkWise does not collect, store, sell, or transmit personal information, analytics,
-            crash telemetry, or advertising identifiers to external servers.
+            The InkWise Windows desktop application does not collect, store, sell, or transmit
+            personal information, usage analytics, crash telemetry, or advertising identifiers
+            to external servers.
           </p>
 
           <h3>2. Local Offline Storage</h3>
@@ -52,9 +53,36 @@
             when explicitly initiated by you.
           </p>
 
-          <h3>4. Contact</h3>
+          <h3 id="website-analytics">4. InkWise Website (GitHub Pages) — Traffic &amp; Security Analytics</h3>
+          <p style="color:var(--text-secondary);">
+            When you visit this showcase website (hosted on GitHub Pages), we record standard
+            cookieless server/visit telemetry in a private spreadsheet solely to understand website
+            traffic, regional reach, and protect against abuse. Parameters logged include:
+          </p>
+          <ul style="color:var(--text-secondary);padding-left:20px;line-height:1.7;">
+            <li><strong>Network &amp; Approximate Location:</strong> Public IP address and IP-derived country, region, city, timezone, and ISP/ASN (no GPS or precise street-level location).</li>
+            <li><strong>Visit Timestamp:</strong> Date, time, and UTC offset of the page load or download button click.</li>
+            <li><strong>Page &amp; Navigation Context:</strong> Page path/URL visited, referring domain, and UTM campaign tags.</li>
+            <li><strong>Technical Environment:</strong> Device category (desktop/tablet/mobile), operating system, browser family, language, and screen/viewport dimensions.</li>
+          </ul>
+          <p style="color:var(--text-secondary);">
+            We do not use advertising cookies, cross-site trackers, or canvas/audio fingerprinting,
+            and we never sell or share visitor logs with third-party data brokers. GitHub Pages
+            may also maintain standard infrastructure access logs under
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">GitHub's Privacy Statement</a>.
+          </p>
+
+          <div style="margin:18px 0 22px;padding:14px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg-soft,#f8fafc);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong style="display:block;font-size:14px;">Website Analytics Preference</strong>
+              <span id="analyticsOptStatus" style="font-size:13px;color:var(--text-muted);">Checking preference...</span>
+            </div>
+            <button type="button" id="analyticsOptBtn" class="btn btn-secondary btn-sm">Opt Out</button>
+          </div>
+
+          <h3>5. Contact &amp; Data Requests</h3>
           <p style="color:var(--text-secondary);margin-bottom:0;">
-            Questions about InkWise privacy? Email us at
+            Questions about InkWise privacy or want to request deletion of a website visit log? Email us at
             <a href="mailto:team.inkwise@gmail.com" style="color:var(--accent);font-weight:700;">team.inkwise@gmail.com</a>
             or reach out via our
             <a href="./index.html#feedback" style="color:var(--accent);font-weight:700;">Feedback page</a>.
@@ -62,5 +90,28 @@
         </div>
       </div>
     </main>
+
+    <script src="./data.js"></script>
+    <script src="./tracker.js"></script>
+    <script>
+      (function () {
+        const KEY = 'inkwise_analytics_optout';
+        const statusEl = document.getElementById('analyticsOptStatus');
+        const btn = document.getElementById('analyticsOptBtn');
+        function render() {
+          const optedOut = localStorage.getItem(KEY) === '1';
+          statusEl.textContent = optedOut
+            ? 'Opted out — this browser will not log visits to InkWise website analytics.'
+            : 'Active — standard cookieless visit analytics are enabled on this browser.';
+          btn.textContent = optedOut ? 'Re-enable Analytics' : 'Opt Out on This Browser';
+        }
+        btn.addEventListener('click', function () {
+          const next = localStorage.getItem(KEY) === '1' ? '0' : '1';
+          localStorage.setItem(KEY, next);
+          render();
+        });
+        render();
+      })();
+    </script>
   </body>
 </html>

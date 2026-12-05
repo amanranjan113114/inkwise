@@ -18,4 +18,7 @@ window.INKWISE_DATA = {
 
   // Contact / support email for feedback
   feedbackEmail: 'team.inkwise@gmail.com',
+
+  // Google Apps Script Web App URL for private visitor analytics (leave blank until deployed)
+  analyticsEndpoint: 'https://script.google.com/macros/s/AKfycbz2vJM9q8ZQzUqWI9NVbTtJBCS_DPDHsSid4OiAAeMEPxe4IfgR_T66ZbeZXZl9_iwr/exec',
 };
